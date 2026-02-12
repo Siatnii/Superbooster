@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Booster | The Encyclopedia of Digital Growth</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --white: #ffffff;
+            --success: #10b981;
+            --danger: #ef4444;
+            --purple: #8b5cf6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 180px 5% 120px;
+            background: radial-gradient(circle at top right, #eef2ff, transparent),
+                        radial-gradient(circle at bottom left, #fff7ed, transparent);
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.3);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            padding: 40px 5%;
+            background: var(--white);
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .stat-item h3 { font-size: 2rem; color: var(--primary); font-weight: 800; }
+        .stat-item p { font-size: 0.9rem; color: var(--gray); font-weight: 600; }
+
+        /* Sections */
+        .section-padding { padding: 100px 5%; }
+        .bg-light { background: #f8fafc; }
+        .bg-dark { background: var(--dark); color: white; }
+
+        .section-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 60px;
+        }
+
+        .section-header h2 { font-size: 2.8rem; letter-spacing: -0.02em; margin-bottom: 1rem; }
+
+        /* Pillars Grid */
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.1);
+            border-color: var(--primary);
+        }
+
+        /* Strategy Content Tabs */
+        .tab-system {
+            background: var(--white);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-nav {
+            display: flex;
+            background: #f1f5f9;
+            overflow-x: auto;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .tab-link {
+            padding: 1.5rem 2rem;
+            border: none;
+            background: none;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: all 0.3s;
+        }
+
+        .tab-link.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: var(--white);
+        }
+
+        .tab-pane {
+            padding: 4rem;
+            display: none;
+        }
+
+        .tab-pane.active { display: block; }
+
+        .pane-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        /* List Styling */
+        .feature-list { list-style: none; margin: 1.5rem 0; }
+        .feature-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.2rem;
+            font-weight: 500;
+        }
+
+        .feature-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        /* Brand Asset Laboratory Styling */
+        .asset-lab-container {
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-top: 2rem;
+        }
+
+        .asset-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .asset-frame {
+            aspect-ratio: 16 / 9;
+            background: #f1f5f9;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            border: 2px solid #e2e8f0;
+        }
+
+        .asset-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .asset-frame .asset-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.8);
+            color: white;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Platform Grid */
+        .platform-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .platform-card {
+            padding: 2rem;
+            border-radius: 16px;
+            background: #f1f5f9;
+            text-align: center;
+        }
+
+        .platform-card h4 { margin-bottom: 1rem; color: var(--primary); }
+
+        /* Glossary Section */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .glossary-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1.5rem;
+        }
+
+        .glossary-item code {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--purple);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Funnel Visualization */
+        .funnel-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .funnel-stage {
+            width: 100%;
+            padding: 3rem;
+            margin-bottom: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+            transition: all 0.3s;
+        }
+
+        .funnel-stage:hover { background: rgba(255, 255, 255, 0.08); transform: scale(1.02); }
+        .funnel-stage h3 { margin-bottom: 0.5rem; }
+
+        /* Tech Stack Matrix */
+        .stack-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .stack-box {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        footer { padding: 100px 5% 50px; background: #020617; color: #94a3b8; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 4rem; margin-bottom: 80px; }
+        .footer-heading { color: var(--white); margin-bottom: 1.5rem; font-size: 1.2rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.8rem; }
+        .footer-links a { color: inherit; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+
+        @media (max-width: 992px) {
+            .pane-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .tab-pane { padding: 2rem; }
+            .asset-preview-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">🚀 Super Booster</a>
+        <div class="nav-links">
+            <a href="#pillars">Pillars</a>
+            <a href="#playbook">Strategy Playbook</a>
+            <a href="#asset-lab">Creative Lab</a>
+            <a href="#platforms">Platforms</a>
+            <a href="#glossary">Metrics</a>
+        </div>
+        <button class="btn btn-primary btn-sm" style="padding: 0.6rem 1.2rem; font-size: 0.8rem;">Expert Audit</button>
+    </nav>
+
+    <header class="hero">
+        <div class="badge">Master Strategy Edition 2026</div>
+        <h1>Super Booster <br><span>Boosts Your Growth</span></h1>
+        <p>A 100-module technical encyclopedia for digital marketing orchestration. From entity-based search dominance to behavioral retention loops.</p>
+        <div class="hero-btns">
+            <a href="#playbook" class="btn btn-primary">Start Strategy Guide</a>
+            <a href="#pillars" class="btn" style="background: white; border: 1px solid #ddd; margin-left: 10px;">The 4 Core Pillars</a>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item"><h3>3.5x</h3><p>Avg. LTV:CAC Ratio</p></div>
+        <div class="stat-item"><h3>+114%</h3><p>Organic SoV Lift</p></div>
+        <div class="stat-item"><h3>22%</h3><p>Average Conv. Rate</p></div>
+        <div class="stat-item"><h3><1.2s</h3><p>Target LCP Load Time</p></div>
+    </div>
+
+    <!-- The 4 Pillars of Acceleration -->
+    <section id="pillars" class="section-padding">
+        <div class="section-header">
+            <span class="badge">The Framework</span>
+            <h2>The 4 Engines of Digital Velocity</h2>
+            <p>Growth is not a lucky break; it is the calculated byproduct of these four synchronized systems.</p>
+        </div>
+        <div class="grid-4">
+            <div class="card">
+                <div class="icon-box">🔭</div>
+                <h3>Technical Visibility</h3>
+                <p>Establishing semantic territory. We use <strong>Schema Stacking</strong> and <strong>Programmatic SEO</strong> to ensure you own the AI search result landscape.</p>
+                <div class="pillar-kpi">Goal: Topical Authority Score > 80</div>
+            </div>
+            <div class="card">
+                <div class="icon-box">⚡</div>
+                <h3>Narrative Authority</h3>
+                <p>The "High-Signal" content loop. Building trust through <strong>Case Study Atomization</strong> and executive thought leadership at scale.</p>
+                <div class="pillar-kpi">Goal: Dwell Time > 4:30 mins</div>
+            </div>
+            <div class="card">
+                <div class="icon-box">🛸</div>
+                <h3>Conversion Psych</h3>
+                <p>Optimizing for the subconscious. Utilizing <strong>Frictionless UX</strong> and <strong>Cognitive Bias</strong> mapping to reduce decision fatigue.</p>
+                <div class="pillar-kpi">Goal: Cart Abandonment < 60%</div>
+            </div>
+            <div class="card">
+                <div class="icon-box">📡</div>
+                <h3>Data Attribution</h3>
+                <p>Clean data equals clean growth. Implementing <strong>Server-Side CAPI</strong> and first-party data warehouses to bypass tracking limitations.</p>
+                <div class="pillar-kpi">Goal: Event Match Quality > 8.0</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategy Deep Dives -->
+    <section id="playbook" class="section-padding bg-light">
+        <div class="section-header">
+            <h2>The Master Strategy Playbook</h2>
+            <p>Technical execution modules for high-growth marketing departments.</p>
+        </div>
+
+        <div class="tab-system">
+            <div class="tab-nav">
+                <button class="tab-link active" onclick="showPane(event, 'seo-mastery')">Advanced SEO</button>
+                <button class="tab-link" onclick="paid-scaling" onclick="showPane(event, 'paid-scaling')">Paid Media 2.0</button>
+                <button class="tab-link" onclick="showPane(event, 'ai-automation')">AI & Automation</button>
+                <button class="tab-link" onclick="showPane(event, 'retention-loop')">Retention & LTV</button>
+            </div>
+
+            <div id="seo-mastery" class="tab-pane active">
+                <div class="pane-grid">
+                    <div>
+                        <h3>Entity-Based SEO (SGE-Ready)</h3>
+                        <p>Search is moving from keywords to <strong>Entities</strong>. Our framework defines your brand as the primary authority for your niche's knowledge graph.</p>
+                        <ul class="feature-list">
+                            <li><strong>Vector Embeddings:</strong> Aligning content with high-intent semantic clusters.</li>
+                            <li><strong>The Hub-and-Spoke 4.0:</strong> 1 Pillar Page linking to 15 Supporting Spoke articles with internal PR flow.</li>
+                            <li><strong>Zero-Click Optimization:</strong> Structuring FAQ and Lists for Google's AI Overview (SGE).</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div style="background: #f8fafc; padding: 2rem; border-radius: 12px; border: 1px dashed var(--gray);">
+                            <h4>Technical Checklist:</h4>
+                            <p style="font-size: 0.9rem; margin-top: 10px;">- JSON-LD AggregateRating Implementation<br>- 100/100 Core Web Vitals (Mobile)<br>- Secure HTTPS/TLS 1.3 Encryption</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="paid-scaling" class="tab-pane">
+                <div class="pane-grid">
+                    <div>
+                        <h3>The Creative Sandbox Model</h3>
+                        <p>Stop guessing with your ad budget. We use a proprietary testing structure that identifies winners at low cost before scaling aggressively.</p>
+                        <ul class="feature-list">
+                            <li><strong>Dynamic Creative Testing (DCT):</strong> 3 Hooks x 2 Bodies x 2 Visuals.</li>
+                            <li><strong>Phase 2: The Graduation:</strong> Move winners to high-budget CBO campaigns.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div id="ai-automation" class="tab-pane">
+                <h3>Marketing AI Integration</h3>
+                <p>Multiply your team's output by 10x using custom-trained LLM workflows and automated data routing.</p>
+            </div>
+
+            <div id="retention-loop" class="tab-pane">
+                <h3>Customer Lifetime Value (LTV) Maximization</h3>
+                <p>The cost of acquisition is rising. Profitability now lives in the <strong>Post-Purchase Loop</strong>.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Asset Laboratory Section -->
+    <section id="asset-lab" class="section-padding bg-light">
+        <div class="section-header">
+            <span class="badge" style="background: #fdf2f8; color: #db2777">Visual Identity</span>
+            <h2>Brand Asset Laboratory</h2>
+            <p>Integrate your high-impact marketing visuals into the Super Booster ecosystem. Update these placeholders with your unique brand assets.</p>
+        </div>
+
+        <div class="asset-lab-container">
+            <div class="asset-preview-grid">
+                <!-- HERO ASSET -->
+                <div class="asset-frame">
+                    <img src="images/MK1.jpg" alt="Hero Asset">
+                    <div class="asset-caption">Top of Funnel: Awareness</div>
+                </div>
+                <!-- ENGAGEMENT ASSET -->
+                <div class="asset-frame">
+                    <img src="images/MK2.jpg" alt="Engagement Asset">
+                    <div class="asset-caption">Middle of Funnel: Consideration</div>
+                </div>
+                <!-- CONVERSION ASSET -->
+                <div class="asset-frame">
+                    <img src="images/MK3.jpg" alt="Conversion Asset">
+                    <div class="asset-caption">Bottom of Funnel: Conversion</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Psychology Section -->
+    <section id="psychology" class="section-padding">
+        <div class="section-header">
+            <h2>The Psychology of Conversion</h2>
+            <p>Marketing is the study of human behavior. Use these psychological levers to drive action.</p>
+        </div>
+        <div class="grid-4">
+            <div style="background: #fff; border: 1px solid #eee; padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary)">Social Proof Proximity</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Place reviews within 50px of the CTA button to reduce "Loss Aversion" at the point of decision.</p>
+            </div>
+            <div style="background: #fff; border: 1px solid #eee; padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary)">The Zeigarnik Effect</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Use progress bars in forms to create a psychological need to finish the task once started.</p>
+            </div>
+            <div style="background: #fff; border: 1px solid #eee; padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary)">Framing & Anchoring</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Present the most expensive option first to make the "Standard" package feel like a bargain.</p>
+            </div>
+            <div style="background: #fff; border: 1px solid #eee; padding: 2rem; border-radius: 12px;">
+                <h4 style="color: var(--primary)">Micro-Commitments</h4>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Start with a low-friction question before asking for an email address.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Specific Playbook -->
+    <section id="platforms" class="section-padding bg-dark">
+        <div class="section-header">
+            <h2 style="color: white">The Omnichannel Platform Playbook</h2>
+            <p style="color: #94a3b8">One size fits none. Each platform requires a specific content DNA.</p>
+        </div>
+        <div class="platform-grid">
+            <div class="platform-card">
+                <h4>LinkedIn (B2B)</h4>
+                <p style="color: #64748b; font-size: 0.85rem;">Focus: Executive Authority. <br>Format: PDF Carousels.</p>
+            </div>
+            <div class="platform-card">
+                <h4>TikTok (D2C)</h4>
+                <p style="color: #64748b; font-size: 0.85rem;">Focus: Edu-tainment. <br>Format: Raw 15s clips.</p>
+            </div>
+            <div class="platform-card">
+                <h4>YouTube (Search)</h4>
+                <p style="color: #64748b; font-size: 0.85rem;">Focus: Utility & Deep Trust. <br>Format: 10min+ Tutorials.</p>
+            </div>
+            <div class="platform-card">
+                <h4>Instagram (Lifestyle)</h4>
+                <p style="color: #64748b; font-size: 0.85rem;">Focus: Aesthetic Desire. <br>Format: High-production Reels.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Glossary -->
+    <section id="glossary" class="section-padding">
+        <div class="section-header">
+            <h2>Advanced Marketing Metrics</h2>
+            <p>Move beyond "Vanity Metrics". These are the numbers that determine scale.</p>
+        </div>
+        <div class="glossary-grid">
+            <div class="glossary-item">
+                <code>MER (Marketing Efficiency Ratio)</code>
+                <p style="font-size: 0.9rem; margin-top: 5px;">Total Revenue / Total Ad Spend.</p>
+            </div>
+            <div class="glossary-item">
+                <code>POAS (Profit on Ad Spend)</code>
+                <p style="font-size: 0.9rem; margin-top: 5px;">Subtracts COGS to show actual net contribution.</p>
+            </div>
+            <div class="glossary-item">
+                <code>LTV:CAC Ratio</code>
+                <p style="font-size: 0.9rem; margin-top: 5px;">Measures the efficiency of the business. Target: 3:1.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Funnel Visualization -->
+    <section class="section-padding bg-dark">
+        <div class="section-header">
+            <h2 style="color: white">The Super Booster Funnel</h2>
+            <p style="color: #94a3b8">The technical journey from "Stranger" to "Advocate".</p>
+        </div>
+        <div class="funnel-container">
+            <div class="funnel-stage">
+                <h3 style="color: var(--secondary)">01. Top (Awareness)</h3>
+                <p>Social Ads, SEO Articles. Goal: Reach.</p>
+            </div>
+            <div class="funnel-stage">
+                <h3 style="color: var(--primary)">02. Middle (Consideration)</h3>
+                <p>Case Studies, Webinars. Goal: Leads.</p>
+            </div>
+            <div class="funnel-stage">
+                <h3 style="color: var(--accent)">03. Bottom (Conversion)</h3>
+                <p>Demos, Limited Offers. Goal: Revenue.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 90 Day Roadmap -->
+    <section class="section-padding">
+        <div class="section-header">
+            <h2>The 90-Day Execution Sprint</h2>
+            <p>From total audit to hyper-scale.</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div style="border-left: 4px solid var(--primary); padding: 0 0 40px 30px; position: relative;">
+                <div style="position: absolute; left: -12px; top: 0; width: 20px; height: 20px; background: var(--primary); border-radius: 50%;"></div>
+                <h3>Month 1: Integrity</h3>
+                <p>Technical SEO Sprint. Install GTM Server-Side.</p>
+            </div>
+            <div style="border-left: 4px solid var(--primary); padding: 0 0 40px 30px; position: relative;">
+                <div style="position: absolute; left: -12px; top: 0; width: 20px; height: 20px; background: var(--primary); border-radius: 50%;"></div>
+                <h3>Month 2: Velocity</h3>
+                <p>Launch Creative Sandbox. Deploy first Content Spokes.</p>
+            </div>
+            <div style="border-left: 4px solid var(--gray); padding: 0 0 0 30px; position: relative;">
+                <div style="position: absolute; left: -12px; top: 0; width: 20px; height: 20px; background: var(--gray); border-radius: 50%;"></div>
+                <h3>Month 3: Scale</h3>
+                <p>Scale winning creatives. Reach MER targets.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="logo" style="margin-bottom: 2rem;">🚀 Super Booster</a>
+                <p>Building resilient growth engines. Our data-first approach ensures marketing is an investment.</p>
+            </div>
+            <div>
+                <h4 class="footer-heading">Learning Paths</h4>
+                <ul class="footer-links">
+                    <li><a href="#">SGE SEO Guide</a></li>
+                    <li><a href="#">The Creative Sandbox</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Super Booster Digital Intelligence Lab. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPane(evt, paneId) {
+            let i, tabPane, tabLinks;
+            tabPane = document.getElementsByClassName("tab-pane");
+            for (i = 0; i < tabPane.length; i++) {
+                tabPane[i].style.display = "none";
+                tabPane[i].classList.remove("active");
+            }
+            tabLinks = document.getElementsByClassName("tab-link");
+            for (i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].classList.remove("active");
+            }
+            document.getElementById(paneId).style.display = "block";
+            document.getElementById(paneId).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Initialize first tab
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
